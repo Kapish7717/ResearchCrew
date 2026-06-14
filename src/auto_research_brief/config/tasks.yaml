@@ -1,0 +1,35 @@
+research_task:
+  description: >
+    Conduct thorough search and retrieval of information about: '{topic}'.
+    Use the search tool to find recent articles, news, papers, and definitions.
+    Use the scrape tool to get deeper details from high-quality pages.
+    List specific figures, names, dates, and save source URLs for every key point.
+  expected_output: >
+    A detailed markdown compilation of raw facts, figures, and sources (with URLs).
+  agent: researcher
+
+critic_task:
+  description: >
+    Review the raw research compile from the Researcher. Analyze it for missing topics, gaps,
+    contradictions, or outdated facts.
+    Perform targeted search queries to resolve those issues.
+    Synthesize a revised fact sheets where you list: (1) what gaps or contradictions were identified,
+    (2) the resolved details with URLs, and (3) a unified fact-base.
+  expected_output: >
+    A structured review report highlighting findings, resolved gaps/contradictions, and verified details.
+  agent: critic
+
+write_task:
+  description: >
+    Based on the researcher's raw details and the analyst's critique report, construct the final
+    structured Research Brief on '{topic}' in Markdown format.
+    The brief must include:
+    1. Title and Document Info (Date, Author: crew)
+    2. Executive Summary
+    3. Detailed Breakdown (subsections covering key technology/trends/players/events)
+    4. Gap Analysis & Resolution (detailing what was validated or resolved by the Critic)
+    5. References (a list of clickable Markdown links to original URLs used)
+    Use modern document formatting (bold text, lists, quotes, tables where appropriate).
+  expected_output: >
+    A publication-ready markdown research brief containing all required sections and citations.
+  agent: writer
